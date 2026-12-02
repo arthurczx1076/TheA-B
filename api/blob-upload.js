@@ -10,16 +10,22 @@ export default async function handler(req, res) {
       body: req.body,
       request: req,
       onBeforeGenerateToken: async (pathname) => {
-        if (!pathname.startsWith(user.id + "/")) throw new Error("Caminho de arquivo inválido.");
+        if (!pathname.startsWith(user.id + "/") || pathname.includes("..")) {
+          throw new Error("Caminho de arquivo inválido.");
+        }
         return {
+          access: "private",
           allowedContentTypes: ["image/jpeg", "image/png", "image/webp", "image/gif", "video/mp4", "video/webm", "video/quicktime"],
+          maximumSizeInBytes: 50 * 1024 * 1024,
           addRandomSuffix: true,
           tokenPayload: JSON.stringify({ userId: user.id })
         };
       },
       onUploadCompleted: async ({ blob, tokenPayload }) => {
         const payload = JSON.parse(tokenPayload || "{}");
-        if (payload.userId !== user.id || !blob.pathname.startsWith(user.id + "/")) throw new Error("Upload não autorizado.");
+        if (payload.userId !== user.id || !blob.pathname.startsWith(user.id + "/")) {
+          throw new Error("Upload não autorizado.");
+        }
       }
     });
     return res.status(200).json(result);
