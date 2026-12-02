@@ -49,7 +49,7 @@ async function uploadPrivateBlob(path,file){blobClientPromise??=import("https://
 async function Ll(a){
  const user=await hy();if(!user)throw new Error("Sua sessão expirou. Entre novamente.");
  const packed=await to(a,!1),data=JSON.parse(packed.json),uploaded=new Map();
- for(const [key,file] of packed.files){const clean=key.replace(/^midia\\//,"");const blob=await uploadPrivateBlob(user.id+"/"+clean,file);uploaded.set(key,"/api/media?pathname="+encodeURIComponent(blob.pathname));}
+ for(const [key,file] of packed.files){const clean=key.startsWith("midia/")?key.slice(6):key;const blob=await uploadPrivateBlob(user.id+"/"+clean,file);uploaded.set(key,"/api/media?pathname="+encodeURIComponent(blob.pathname));}
  for(const memory of data.memorias||[]){
   memory.imagens=(memory.imagens||[]).map(ref=>uploaded.get(ref)||ref);
   for(const video of memory.videos||[]){video.arquivo=uploaded.get(video.arquivo)||video.arquivo;video.capa=uploaded.get(video.capa)||video.capa;}
