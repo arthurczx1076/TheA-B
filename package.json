@@ -1,0 +1,14 @@
+{
+  "name": "the-history-ab",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "npx vercel dev"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.5.0",
+    "mongodb": "^6.12.0"
+  }
+}
